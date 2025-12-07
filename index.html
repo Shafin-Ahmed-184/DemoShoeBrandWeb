@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stride — 3D Shoe Experience</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js + loaders from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>STRIDE</h1>
+      <p class="tag">Performance • Style • Tech</p>
+    </div>
+    <nav class="nav">
+      <a href="#hero">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="hero" class="hero">
+    <section class="hero-left">
+      <h2>Meet the Future of Footwear</h2>
+      <p>Advanced comfort, engineered for motion. Customize color and materials live in 3D.</p>
+
+      <div class="controls">
+        <label>Color:
+          <div class="swatches">
+            <button class="swatch" data-color="#ffffff" title="White"></button>
+            <button class="swatch" data-color="#000000" title="Black"></button>
+            <button class="swatch" data-color="#ff3b30" title="Red"></button>
+            <button class="swatch" data-color="#0a84ff" title="Blue"></button>
+            <button class="swatch" data-color="#34c759" title="Green"></button>
+          </div>
+        </label>
+
+        <div class="toggle">
+          <label><input id="autospin" type="checkbox" /> Auto-spin</label>
+        </div>
+
+        <button id="addCart" class="btn-primary">Add to Cart - $129</button>
+      </div>
+    </section>
+
+    <section class="hero-right">
+      <!-- 3D canvas container -->
+      <div id="viewer" class="viewer">
+        <canvas id="three-canvas"></canvas>
+        <!-- fallback card when model not loaded / WebGL missing -->
+        <div id="fallback" class="fallback-card">
+          <div class="shoe-mock">
+            <div class="shoe-top"></div>
+            <div class="shoe-sole"></div>
+          </div>
+          <p>No WebGL / model yet — upload a GLB to see the 3D preview.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="shop" class="products">
+    <h3>Other Drops</h3>
+    <div class="grid">
+      <article class="product-card">
+        <div class="pc-3d" aria-hidden="true">
+          <div class="pc-shape"></div>
+        </div>
+        <h4>Urban Runner</h4>
+        <p class="price">$99</p>
+      </article>
+
+      <article class="product-card">
+        <div class="pc-3d" aria-hidden="true">
+          <div class="pc-shape"></div>
+        </div>
+        <h4>Trail Walker</h4>
+        <p class="price">$119</p>
+      </article>
+
+      <article class="product-card">
+        <div class="pc-3d" aria-hidden="true">
+          <div class="pc-shape"></div>
+        </div>
+        <h4>Studio Flex</h4>
+        <p class="price">$89</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <p>© <span id="year"></span> STRIDE. Crafted with care.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
